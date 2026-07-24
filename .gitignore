@@ -1,0 +1,15 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# IDEs & System
+.DS_Store
+.vscode/
+.idea/
+
+# Artifacts & Temporary files
+*.log
