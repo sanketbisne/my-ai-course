@@ -78,6 +78,8 @@ print("\n" + "="*65)
 print("[2] T5 SUMMARIZATION INFERENCE")
 print("="*65)
 
+model.eval()
+
 new_article = "summarize: Autonomous self-driving cars rely on computer vision sensors, lidar mapping, and deep reinforcement learning algorithms to navigate complex urban traffic safely."
 input_ids = tokenizer(new_article, return_tensors="pt").input_ids.to(model.device)
 

@@ -69,6 +69,8 @@ print("\n" + "="*65)
 print("[2] GENERATION DECODING STRATEGIES")
 print("="*65)
 
+model.eval()
+
 prompt = "Customer: How do I track my order? Agent:"
 input_ids = tokenizer.encode(prompt, return_tensors="pt").to(model.device)
 
