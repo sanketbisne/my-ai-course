@@ -42,7 +42,7 @@ print(f"Sample Dataset Size: {len(dataset)}")
 
 # 2. Tokenizer setup
 model_ckpt = "distilbert-base-uncased"
-tokenizer = AutoTokenizer.from_pretrained(model_ckpt)
+tokenizer = AutoTokenizer.from_pretrained(model_ckpt, token=False)
 
 def preprocess_function(examples):
     return tokenizer(examples["text"], truncation=True, padding=False)
@@ -51,7 +51,7 @@ tokenized_dataset = dataset.map(preprocess_function, batched=True)
 data_collator = DataCollatorWithPadding(tokenizer=tokenizer)
 
 # 3. Model setup
-model = AutoModelForSequenceClassification.from_pretrained(model_ckpt, num_labels=2)
+model = AutoModelForSequenceClassification.from_pretrained(model_ckpt, num_labels=2, token=False)
 
 # 4. Evaluation metric function
 def compute_metrics(eval_pred):

@@ -44,7 +44,7 @@ intents_data = {
 raw_dataset = Dataset.from_dict(intents_data)
 
 model_ckpt = "distilbert-base-uncased"
-tokenizer = AutoTokenizer.from_pretrained(model_ckpt)
+tokenizer = AutoTokenizer.from_pretrained(model_ckpt, token=False)
 
 def preprocess_fn(examples):
     return tokenizer(examples["text"], truncation=True, max_length=64)
@@ -57,7 +57,7 @@ print(f"\n[Step 1] Preprocessed Dataset ({len(tokenized_dataset)} samples).")
 # ---------------------------------------------------------------------------
 # STEP 2 & 3: MODEL FINE-TUNING & METRIC EVALUATION
 # ---------------------------------------------------------------------------
-model = AutoModelForSequenceClassification.from_pretrained(model_ckpt, num_labels=2)
+model = AutoModelForSequenceClassification.from_pretrained(model_ckpt, num_labels=2, token=False)
 
 def compute_metrics(eval_pred):
     logits, labels = eval_pred

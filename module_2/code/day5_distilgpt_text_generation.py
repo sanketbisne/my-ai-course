@@ -32,7 +32,7 @@ corpus = [
 dataset = Dataset.from_dict({"text": corpus})
 
 model_ckpt = "distilgpt2"
-tokenizer = AutoTokenizer.from_pretrained(model_ckpt)
+tokenizer = AutoTokenizer.from_pretrained(model_ckpt, token=False)
 tokenizer.pad_token = tokenizer.eos_token
 
 def tokenize_function(examples):
@@ -41,7 +41,7 @@ def tokenize_function(examples):
 tokenized_dataset = dataset.map(tokenize_function, batched=True, remove_columns=["text"])
 data_collator = DataCollatorForLanguageModeling(tokenizer=tokenizer, mlm=False)
 
-model = AutoModelForCausalLM.from_pretrained(model_ckpt)
+model = AutoModelForCausalLM.from_pretrained(model_ckpt, token=False)
 
 training_args = TrainingArguments(
     output_dir="./distilgpt_clm_output",

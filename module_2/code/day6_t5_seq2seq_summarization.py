@@ -35,8 +35,8 @@ summaries = [
 dataset = Dataset.from_dict({"article": articles, "summary": summaries})
 
 model_ckpt = "t5-small"
-tokenizer = AutoTokenizer.from_pretrained(model_ckpt)
-model = AutoModelForSeq2SeqLM.from_pretrained(model_ckpt)
+tokenizer = AutoTokenizer.from_pretrained(model_ckpt, token=False)
+model = AutoModelForSeq2SeqLM.from_pretrained(model_ckpt, token=False)
 
 prefix = "summarize: "
 

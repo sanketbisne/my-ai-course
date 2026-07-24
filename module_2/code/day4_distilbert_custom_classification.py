@@ -58,8 +58,8 @@ sample_texts = [
 sample_labels = [0, 1, 0, 1, 0, 1]
 
 model_ckpt = "distilbert-base-uncased"
-tokenizer = AutoTokenizer.from_pretrained(model_ckpt)
-model = AutoModelForSequenceClassification.from_pretrained(model_ckpt, num_labels=2)
+tokenizer = AutoTokenizer.from_pretrained(model_ckpt, token=False)
+model = AutoModelForSequenceClassification.from_pretrained(model_ckpt, num_labels=2, token=False)
 
 train_dataset = CustomSupportTicketDataset(sample_texts, sample_labels, tokenizer)
 train_loader = DataLoader(train_dataset, batch_size=2, shuffle=True)

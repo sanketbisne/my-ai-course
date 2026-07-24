@@ -19,12 +19,12 @@ bert_model_name = "distilbert-base-uncased"
 gpt_model_name = "distilgpt2"
 
 print(f"Loading Classifier ({bert_model_name})...")
-tokenizer_bert = AutoTokenizer.from_pretrained(bert_model_name)
-model_bert = AutoModelForSequenceClassification.from_pretrained(bert_model_name, num_labels=2)
+tokenizer_bert = AutoTokenizer.from_pretrained(bert_model_name, token=False)
+model_bert = AutoModelForSequenceClassification.from_pretrained(bert_model_name, num_labels=2, token=False)
 
 print(f"Loading Generator ({gpt_model_name})...")
-tokenizer_gpt = AutoTokenizer.from_pretrained(gpt_model_name)
-model_gpt = AutoModelForCausalLM.from_pretrained(gpt_model_name)
+tokenizer_gpt = AutoTokenizer.from_pretrained(gpt_model_name, token=False)
+model_gpt = AutoModelForCausalLM.from_pretrained(gpt_model_name, token=False)
 tokenizer_gpt.pad_token = tokenizer_gpt.eos_token
 
 def classify_text(text):
