@@ -11,5 +11,18 @@ __pycache__/
 .vscode/
 .idea/
 
+# Large Model Weights & Training Checkpoint Folders
+*.safetensors
+*.bin
+*.pt
+*.pth
+capstone_exported_model/
+capstone_production_model/
+custom_distilbert_checkpoint/
+distilbert_sentiment_output/
+distilgpt_clm_output/
+t5_summarization_output/
+results/
+
 # Artifacts & Temporary files
 *.log

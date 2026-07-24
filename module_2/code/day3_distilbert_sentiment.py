@@ -90,6 +90,8 @@ print("\n" + "="*65)
 print("[2] INFERENCE DEMONSTRATION")
 print("="*65)
 
+model.eval()
+
 test_sentences = [
     "An extraordinary cinematic achievement!",
     "Unbearably dull and poorly written."

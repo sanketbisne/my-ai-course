@@ -7,12 +7,12 @@ This capstone script demonstrates a complete end-to-end production pipeline:
 2. Model Fine-Tuning using Trainer API
 3. Metric Validation (Accuracy & F1)
 4. Exporting Model Artifacts & Tokenizer
-5. Inference Engine API Wrapper
+5. Production Inference Engine API Wrapper
 """
 
+from typing import Dict, Any
 import torch
 import numpy as np
-import os
 from transformers import (
     AutoTokenizer, 
     AutoModelForSequenceClassification, 
@@ -38,7 +38,7 @@ intents_data = {
         "Where is my package? The tracking number is invalid.",
         "I would like to request a chargeback on my account."
     ],
-    "label": [0, 1, 0, 0, 1, 1] # 0 = Account Auth Issue, 1 = Refund/Billing Issue
+    "label": [0, 1, 0, 0, 1, 1]  # 0 = Account Auth Issue, 1 = Refund/Billing Issue
 }
 
 raw_dataset = Dataset.from_dict(intents_data)
@@ -46,7 +46,7 @@ raw_dataset = Dataset.from_dict(intents_data)
 model_ckpt = "distilbert-base-uncased"
 tokenizer = AutoTokenizer.from_pretrained(model_ckpt, token=False)
 
-def preprocess_fn(examples):
+def preprocess_fn(examples: Dict[str, Any]) -> Dict[str, Any]:
     return tokenizer(examples["text"], truncation=True, max_length=64)
 
 tokenized_dataset = raw_dataset.map(preprocess_fn, batched=True)
@@ -59,10 +59,10 @@ print(f"\n[Step 1] Preprocessed Dataset ({len(tokenized_dataset)} samples).")
 # ---------------------------------------------------------------------------
 model = AutoModelForSequenceClassification.from_pretrained(model_ckpt, num_labels=2, token=False)
 
-def compute_metrics(eval_pred):
+def compute_metrics(eval_pred: Any) -> Dict[str, float]:
     logits, labels = eval_pred
     preds = np.argmax(logits, axis=1)
-    acc = (preds == labels).mean()
+    acc = float((preds == labels).mean())
     return {"accuracy": acc}
 
 output_dir = "./capstone_production_model"
@@ -106,18 +106,19 @@ print(f"\n[Step 4] Saved Fine-Tuned Model and Tokenizer to '{export_dir}'.")
 # STEP 5: PRODUCTION INFERENCE ENGINE API WRAPPER
 # ---------------------------------------------------------------------------
 class ProductionInferenceEngine:
-    def __init__(self, model_path):
-        self.tokenizer = AutoTokenizer.from_pretrained(model_path)
-        self.model = AutoModelForSequenceClassification.from_pretrained(model_path)
-        self.model.eval()
+    def __init__(self, model_path: str):
+        self.tokenizer = AutoTokenizer.from_pretrained(model_path, token=False)
+        self.model = AutoModelForSequenceClassification.from_pretrained(model_path, token=False)
+        self.model.eval()  # Set model to evaluation mode (disables dropout for stable MPS inference)
         self.label_map = {0: "Account Auth Issue", 1: "Refund/Billing Issue"}
 
-    def predict(self, text: str):
+    def predict(self, text: str) -> Dict[str, Any]:
         inputs = self.tokenizer(text, return_tensors="pt", truncation=True, max_length=64)
+        inputs = {k: v.to(self.model.device) for k, v in inputs.items()}
         with torch.no_grad():
             outputs = self.model(**inputs)
         probs = torch.softmax(outputs.logits, dim=-1)[0]
-        predicted_idx = torch.argmax(probs).item()
+        predicted_idx = int(torch.argmax(probs).item())
         
         return {
             "text": text,
